@@ -398,6 +398,13 @@ h2 {
   gap: 16px;
 }
 
+.save-count {
+  align-self: flex-end;
+  color: var(--muted);
+  font-size: 0.86rem;
+  white-space: nowrap;
+}
+
 .helper-text {
   margin-top: 10px;
   color: var(--muted);
@@ -567,6 +574,30 @@ h2 {
   color: var(--mint);
 }
 
+@media (max-width: 849px) {
+  .panel-heading {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .panel-actions {
+    width: 100%;
+  }
+
+  .mobile-copy-next {
+    display: none;
+  }
+
+  .mobile-copy-next.mobile-copy-ready {
+    display: inline-flex;
+  }
+
+  #copyPromptButton,
+  #openChatGptLink {
+    width: 100%;
+  }
+}
+
 @media (max-width: 700px) {
   .app-shell {
     width: min(100% - 22px, 1040px);
@@ -649,14 +680,6 @@ h2 {
   main .ghost-button,
   main .danger-button {
     width: 100%;
-  }
-
-  .mobile-copy-next {
-    display: none;
-  }
-
-  .mobile-copy-next.mobile-copy-ready {
-    display: inline-flex;
   }
 
   #copyPromptButton {

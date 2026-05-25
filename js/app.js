@@ -2,6 +2,7 @@
   "use strict";
 
   const STORAGE_KEY = "rumination.stopper.entries.v3";
+  const MAX_ENTRIES = 15;
 
   const views = {
     compose: document.getElementById("composeView"),
@@ -23,6 +24,7 @@
   const aiResultInput = document.getElementById("aiResultInput");
   const entriesList = document.getElementById("entriesList");
   const emptyState = document.getElementById("emptyState");
+  const saveCount = document.getElementById("saveCount");
   const detailHero = document.getElementById("detailHero");
   const detailContent = document.getElementById("detailContent");
 
@@ -59,7 +61,11 @@
   }
 
   function writeEntries(entries) {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+    const activeEntries = entries
+      .filter((entry) => !entry.deletedAt)
+      .sort((a, b) => new Date(b.updatedAt) - new Date(a.updatedAt))
+      .slice(0, MAX_ENTRIES);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(activeEntries));
   }
 
   function visibleEntries() {
@@ -246,6 +252,7 @@ ${text}
   function renderEntries() {
     const entries = visibleEntries();
     entriesList.innerHTML = "";
+    saveCount.textContent = `保存 ${entries.length} / ${MAX_ENTRIES}`;
     emptyState.classList.toggle("hidden", entries.length > 0);
 
     entries.forEach((entry) => {
@@ -405,6 +412,15 @@ ${text}
     const rawInput = lastRawInput || input.value.trim();
     const entry = createEntry(parseAiResult(result), rawInput, result);
     writeEntries([entry, ...readEntries()]);
+    input.value = "";
+    lastRawInput = "";
+    nextStepHint.classList.add("hidden");
+    guideGrid.classList.remove("hidden");
+    guideDisclosure.classList.add("hidden");
+    guideDisclosure.open = false;
+    promptPanel.classList.add("hidden");
+    resultPanel.classList.add("hidden");
+    promptOutput.value = "";
     aiResultInput.value = "";
     renderDetail(entry.id);
   });
@@ -416,4 +432,12 @@ ${text}
   writeEntries(readEntries());
   renderHeaderActions("compose");
   renderEntries();
+
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js").catch((error) => {
+        console.warn("Service worker registration failed", error);
+      });
+    });
+  }
 })();

@@ -5,11 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="反芻やdoomscrollingをいったん区切るための、AI用プロンプト生成・整理保存ツールです。">
   <meta name="theme-color" content="#0d1412">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="反芻ストッパー">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta property="og:title" content="反芻ストッパー">
   <meta property="og:description" content="頭から離れないことを、いったん書き出して整理するための小さなWebアプリ。">
   <meta property="og:type" content="website">
   <title>反芻ストッパー | Doomscrolling Stopper</title>
   <link rel="icon" href="assets/stopper-signal.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/stopper-signal.svg">
+  <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="css/reset.css">
   <link rel="stylesheet" href="css/style.css">
   <script src="js/app.js" defer></script>
@@ -39,7 +44,7 @@
 
         <form class="work-panel" id="inputForm">
           <label class="field-label" for="moyamoyaInput">今、頭の中で回っていること</label>
-          <textarea id="moyamoyaInput" class="text-input main-input" placeholder="・AIで仕事が減りそう&#10;・将来生活できるか不安&#10;・ずっと検索してしまう"></textarea>
+          <textarea id="moyamoyaInput" class="text-input main-input" placeholder="・AIで未来がどうなるか&#10;・将来生きていけるか不安&#10;・ずっと検索してしまう"></textarea>
           <div class="action-row">
             <button class="primary-button" type="submit">プロンプトを作る</button>
             <button class="quiet-button" type="button" id="clearInputButton">入力を空にする</button>
@@ -112,9 +117,9 @@
             </div>
           </div>
           <textarea id="aiResultInput" class="text-input result-input" placeholder="🧭 テーマ:&#10;📌 今わかっていること:&#10;🌀 自分が推測していること:&#10;❔ まだ決まっていないこと:&#10;🧱 今ここで結論を出さなくていいこと:&#10;🪜 今の段階で出来ること:"></textarea>
-          <p class="helper-text">ChatGPTのコードブロックをそのまま貼り付けられます。足りない欄はあとで空欄として扱います。</p>
+          <p class="helper-text">貼り付けたら、次の画面で整理を確認できます。</p>
           <div class="action-row">
-            <button class="primary-button" type="button" id="saveResultButton">整理を保存する</button>
+            <button class="primary-button" type="button" id="saveResultButton">整理を確認して保存する</button>
           </div>
         </section>
 
@@ -126,6 +131,7 @@
             <p class="eyebrow">前回の整理を足場にする</p>
             <h1 id="reviewTitle">見返す</h1>
           </div>
+          <p class="save-count" id="saveCount">保存 0 / 15</p>
         </div>
         <div class="entries-list" id="entriesList"></div>
         <p class="empty-state hidden" id="emptyState">まだ保存された整理はありません。頭から離れないことを箇条書きで書くところから始められます。</p>
